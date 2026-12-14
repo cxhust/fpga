@@ -1,0 +1,65 @@
+; Code Composer Project File, Version 2.0 (do not modify or remove this line)
+
+[Project Settings]
+ProjectName="DSP2833x"
+ProjectDir="G:\SVG_SOFT\EP4_D28335_15k_TSVG_V8.1\EP4_D28335_15k_TSVG_V8.1.0.1_150A_2019_10_10\"
+ProjectType=Executable
+CPUFamily=TMS320C28XX
+Tool="Compiler"
+Tool="CustomBuilder"
+Tool="DspBiosBuilder"
+Tool="Linker"
+Config="Debug"
+Config="Release"
+
+[Source Files]
+Source="C:\CCStudio_v3.3PLA\C2000\cgtools\lib\IQmath_fpu32.lib"
+Source="C:\CCStudio_v3.3PLA\C2000\cgtools\lib\rts2800_fpu32.lib"
+Source="source\Case_deal_28335.c"
+Source="source\DSP2833x_Adc.c"
+Source="source\DSP2833x_ADC_cal.asm"
+Source="source\DSP2833x_CodeStartBranch.asm"
+Source="source\DSP2833x_CpuTimers.c"
+Source="source\DSP2833x_DefaultIsr.c"
+Source="source\DSP2833x_GlobalVariableDefs.c"
+Source="source\DSP2833x_PieCtrl.c"
+Source="source\DSP2833x_PieVect.c"
+Source="source\DSP2833x_Sci.c"
+Source="source\DSP2833x_SysCtrl.c"
+Source="source\DSP2833x_usDelay.asm"
+Source="source\DSP2833x_Xintf.c"
+Source="source\EP4_D28335_15k_TSVG_V8.1.0.1_150A.c"
+Source="source\fft.c"
+Source="source\function.c"
+Source="source\GPIO_initial.c"
+Source="source\lib_flash_sst39lf800a.c"
+Source="source\Modbus.c"
+Source="source\Modbus_2.c"
+Source="source\PLL.c"
+Source="source\PWM_out.c"
+Source="source\Refcurrent_limit.c"
+Source="source\Rxd_Dwin.c"
+Source="source\sin_cos.c"
+Source="source\TSC_deal.c"
+Source="source\Txd_Dwin.c"
+Source="DSP2833x_Headers_nonBIOS.cmd"
+Source="F28335.cmd"
+
+["Compiler" Settings: "Debug"]
+Options=-g -q -pdr -fr"G:\SVG_SOFT\EP4_D28335_15k_TSVG_V8.1\EP4_D28335_15k_TSVG_V8.1.0.1_150A_2019_10_10\Debug" -fs"G:\SVG_SOFT\EP4_D28335_15k_TSVG_V8.1\EP4_D28335_15k_TSVG_V8.1.0.1_150A_2019_10_10\Debug" -i"G:\SVG_SOFT\EP4_D28335_15k_TSVG_V8.1\EP4_D28335_15k_TSVG_V8.1.0.1_150A_2019_10_10\include" -d"_DEBUG" -d"LARGE_MODEL" -ml -mt -v28 --float_support=fpu32
+
+["Compiler" Settings: "Release"]
+Options=-q -o3 -fr"G:\SVG_SOFT\EP4_D28335_15k_TSVG_V8.1\EP4_D28335_15k_TSVG_V8.1.0.1_150A_2019_10_10\Release" -d"LARGE_MODEL" -ml -v28
+
+["Linker" Settings: "Debug"]
+Options=-q -c -m".\Debug\EP4_D28335_15k_TSVG_V8.1.0.1_150A.map" -o".\Debug\EP4_D28335_15k_TSVG_V8.1.0.1_150A.out" -stack0x200 -w -x -i"G:\SVG_SOFT\EP4_D28335_15k_TSVG_V8.1\EP4_D28335_15k_TSVG_V8.1.0.1_150A_2019_10_10\include" -l"rts2800_fpu32.lib"
+
+["Linker" Settings: "Release"]
+Options=-q -c -o".\Release\Example_2833xCpuTimer.out" -x
+
+["F28335.cmd" Settings: "Debug"]
+LinkOrder=1
+
+["F28335.cmd" Settings: "Release"]
+LinkOrder=1
+

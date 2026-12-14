@@ -1,0 +1,38 @@
+
+!CONFIGURATION: 'com.ti.ccstudio.buildDefinitions.C2000.Debug.1636520778' [Mon Dec 14 20:50:04 CST 2026]
+
+	!TOOL: 'com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerDebug.721298543./EP4_D28335_15k_TSVG_V8.1.0.1_150A/IQmath_fpu32.lib'
+
+		!WARNING: Unresolved option: com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerDebug.721298543./EP4_D28335_15k_TSVG_V8.1.0.1_150A/IQmath_fpu32.lib::-q
+
+	!TOOL: 'com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerDebug.721298543./EP4_D28335_15k_TSVG_V8.1.0.1_150A/rts2800_fpu32.lib'
+
+		!WARNING: Unresolved option: com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerDebug.721298543./EP4_D28335_15k_TSVG_V8.1.0.1_150A/rts2800_fpu32.lib::-q
+
+	!TOOL: 'com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerDebug.721298543./EP4_D28335_15k_TSVG_V8.1.0.1_150A/DSP2833x_Headers_nonBIOS.cmd'
+
+		!WARNING: Unresolved option: com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerDebug.721298543./EP4_D28335_15k_TSVG_V8.1.0.1_150A/DSP2833x_Headers_nonBIOS.cmd::-q
+
+	!TOOL: 'com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerDebug.721298543./EP4_D28335_15k_TSVG_V8.1.0.1_150A/F28335.cmd'
+
+		!WARNING: Unresolved option: com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerDebug.721298543./EP4_D28335_15k_TSVG_V8.1.0.1_150A/F28335.cmd::-q
+
+
+!CONFIGURATION: 'com.ti.ccstudio.buildDefinitions.C2000.Release.364531589' [Mon Dec 14 20:50:04 CST 2026]
+
+	!TOOL: 'com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerRelease.1434202017./EP4_D28335_15k_TSVG_V8.1.0.1_150A/IQmath_fpu32.lib'
+
+		!WARNING: Unresolved option: com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerRelease.1434202017./EP4_D28335_15k_TSVG_V8.1.0.1_150A/IQmath_fpu32.lib::-q
+
+	!TOOL: 'com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerRelease.1434202017./EP4_D28335_15k_TSVG_V8.1.0.1_150A/rts2800_fpu32.lib'
+
+		!WARNING: Unresolved option: com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerRelease.1434202017./EP4_D28335_15k_TSVG_V8.1.0.1_150A/rts2800_fpu32.lib::-q
+
+	!TOOL: 'com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerRelease.1434202017./EP4_D28335_15k_TSVG_V8.1.0.1_150A/DSP2833x_Headers_nonBIOS.cmd'
+
+		!WARNING: Unresolved option: com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerRelease.1434202017./EP4_D28335_15k_TSVG_V8.1.0.1_150A/DSP2833x_Headers_nonBIOS.cmd::-q
+
+	!TOOL: 'com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerRelease.1434202017./EP4_D28335_15k_TSVG_V8.1.0.1_150A/F28335.cmd'
+
+		!WARNING: Unresolved option: com.ti.ccstudio.buildDefinitions.C2000_5.2.exe.linkerRelease.1434202017./EP4_D28335_15k_TSVG_V8.1.0.1_150A/F28335.cmd::-q
+
