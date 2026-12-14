@@ -1,0 +1,554 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.std_logic_unsigned.all;
+use ieee.std_logic_arith.all;
+
+entity SIC_CPF is------88PIN
+ port(  
+ 
+	 ---------CLK_PIN-----------------------------	
+			      clk :    in std_logic;     -----------30MHz   
+	
+    ---------FUNCTION_PIN-----------------------------	
+			RELAYIN   :    in  std_logic; --RELAYIN
+         RELAYOUT  :    out std_logic_vector(4 downto 1); --RELAYOUT
+         SW        :    in  std_logic_vector(6 downto 1); --SW
+         PWM_FAULT1:    in  std_logic; --PWM_FAULT1
+         PWM_RESET :    out std_logic; --PWM_RESET
+         PWM_DR    :    out std_logic_vector(12 downto 1); --PWM_DR
+		
+	  ---------AD7606_PIN-----------------------------
+		   ADC_DA    :    in  std_logic_vector(15 downto 0); --ADC_DA
+         ADC_CS   :    out std_logic_vector(1 downto 0);--ADC1_CS,ADC_CS
+         ADC_RD   :    out std_logic;--ADC_RD
+         ADC_RESET :    out std_logic;--ADC_RESET
+         ADC_CONVST:    out std_logic;--ADC_CONVST
+			
+		---------DSP28335_PIN-----------------------------
+			XA       :    in  std_logic_vector(6 downto 0);--XA
+			C6_TRIP  :    out  std_logic; --RELAYIN
+         C5_TRIP  :    in  std_logic; --RELAYEN
+         C4_TRIP  :    out  std_logic; --UNUSED_PIN
+         C3_TRIP  :    in  std_logic; --PWM_En
+         C2_TRIP  :    in  std_logic; --WD_Fault
+         C1_TRIP  :    in  std_logic; --Fault_Reset
+         PDPINTA   :    out  std_logic; --PDPINTA
+         EPWM      :    in   std_logic_vector(12 downto 1);--PWM
+			XINT1     :    out  std_logic; --TIME_12K
+         XRD      :    in   std_logic; --XRD
+         XWE     :    in   std_logic; --XWE
+         XZ0CS    :    in   std_logic; --XZOCS
+         XDB       :    inout std_logic_vector(15 downto 0)--XDB
+	  );
+End SIC_CPF;
+
+architecture RTL of SIC_CPF is
+
+-------------------------------------------------------------------------------
+	 Component PLL30_150M IS
+	   PORT
+	   (
+		inclk0		: IN STD_LOGIC  := '0';
+		c0		: OUT STD_LOGIC ;
+		c1		: OUT STD_LOGIC 
+	    );
+    End  component PLL30_150M;
+	
+    Component DQ
+		port(	
+			    clk: in std_logic;
+				   D: in std_logic;
+				   Q: out std_logic				
+			 );
+	End component DQ;	
+    
+	Component Watch_Dog is
+  		Port(                   
+			  	  	Clk:   in std_logic;-----------3MHz        ------
+		  		F_Reset:   in std_logic;-----------Fault Reset ------
+          		WD_Kick:   in std_logic;-----------Watch Dog R ------
+         	   WD_Fault:  out std_logic -----------Fault Output------		 	
+	   	 );
+	End Component Watch_Dog;
+	
+---------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------
+type    RAM8_16 IS array (1 to 8) Of std_logic_vector(15 downto 0);
+type    RAM8_19 IS array (0 to 7) Of std_logic_vector(18 downto 0);
+type    RAM16_19 IS array (0 to 15) Of std_logic_vector(18 downto 0);
+
+signal	         clkm:std_logic;     -----3MHz
+Signal        clk_120M:std_logic;
+Signal         clk_60M:std_logic;
+signal	      clk_12k:std_logic;
+
+Signal         Fault_R:std_logic;
+Signal        WD_Fault:std_logic;
+
+Signal	      PWM_Lock:std_logic;
+Signal	        PWM_En:std_logic;
+Signal	      PWM_En_A:std_logic;
+Signal	      PWM_En_B:std_logic;
+Signal	      PWM_En_C:std_logic;
+
+Signal	    Relay_Lock:std_logic;
+Signal	      Relay_En:std_logic;
+		 
+Signal         Fault_Data:std_logic_vector(15 downto 0);
+Signal         PWM_EN_Reg:std_logic_vector(15 downto 0):=x"0000";
+Signal         Relay_Reg:std_logic_vector(15 downto 0):=x"0000";
+Signal            ADC_Reg:std_logic_vector(15 downto 0):=x"0000";
+
+Signal      FF_Number:std_logic_vector(15 downto 0);
+Signal      Moudle_Number:std_logic_vector(15 downto 0);
+Signal       Moudle_level:std_logic_vector(15 downto 0);
+Signal   Frefuency_switch:std_logic_vector(15 downto 0);
+
+Signal         PWM_Reg:RAM8_16;
+Signal   ADC_Result_CH:RAM16_19;
+Begin
+-----------------------------------------------------------------------------------------------------------------
+----------------------------------------------PLL--------------------------------------------		        
+PLL_60M_120M:Block    
+		   Begin		 
+		        PLL_Generation:PLL30_150M port map(clk,clk_120M,clk_60M);  
+         End Block PLL_60M_120M;
+          
+Divide_CLK_3MHz:Process(clk)
+		          variable counter:integer range 1 to 10;
+		          begin
+				     If clk'event and clk='1' then
+						  Case counter is
+							    when      1=>counter:=counter+1;   clkm<='1';    ---------3MHz --------
+							    when      6=>counter:=counter+1;   clkm<='0';
+							    when     10=>counter:=1;                    
+							    when others=>counter:=counter+1;   
+						  End case;
+					  End if;
+		          End process Divide_CLK_3MHz;
+
+Divide_CLK_12kHz:Process(clk)
+		          variable counter:integer range 1 to 2500;
+		          begin
+				     if clk'event and clk='1' then
+						case counter is
+							when       1=>counter:=counter+1;   clk_12k<='1'; ---------12kHz --------
+							when    1251=>counter:=counter+1;   clk_12k<='0';
+							when    2500=>counter:=1;                    
+							when  others=>counter:=counter+1;   
+						end case;
+					 end if;
+		          End process Divide_CLK_12kHz;
+
+-----------------------------------------------PLL--------------------------------------------
+-----------------------------------------------------------------------------------------------------------------
+-----------------------------------------------定时中断-------------------------------------------
+Timer_Interupt:Block
+			      Signal  clk_12k_Mid:std_logic_vector(15 downto 0);
+			      Begin 	    		        
+					        clk_12k_Mid(0)<=clk_12k;
+					  Loop2:For i in 0 to 14 Generate				                         ---Delay 4us 		
+						    Clk_12k_Delay:DQ port map(clkm,clk_12k_Mid(i),clk_12k_Mid(i+1));
+		    		        End Generate Loop2;
+					        XINT1<='0' when (clk_12k_Mid(0)='1' and clk_12k_Mid(15)='0') else
+		    		               '1';     
+			      End Block Timer_Interupt; 
+-----------------------------------------------定时中断-------------------------------------------
+-----------------------------------------------------------------------------------------------------------------
+-----------------------------------------------C---------------------------------------
+Fault_Reset:Block            
+			   Signal   Fault_Reg:std_logic_vector(15 downto 0);
+			   Begin			    
+			        Fault_Reg(0)<=C1_TRIP;                                       
+			    
+					  Loop1:For i in 0 to 14 Generate				                         	
+						     Reset_Delay:DQ port map(clkm,Fault_Reg(i),Fault_Reg(i+1));
+		    		        End Generate Loop1;		
+		    		  			                               
+				     Fault_R<='1' when (Fault_Reg(0)='1' and Fault_Reg(15)='0') else
+						       '0';	
+					  												
+			   End Block Fault_Reset;
+------------------------------------------------故障复位-------------------------------------------
+-----------------------------------------------------------------------------------------------------------------
+---------------------------------------------看门��?--------------------------------------
+WatchDog_Kick:Block
+			     Begin	      			  
+					    Dsp_Kick_WD:Watch_Dog port map(clkm,Fault_R,C2_TRIP,WD_Fault);					  
+			     End Block WatchDog_Kick;
+----------------------------------------------看门��?---------------------------------------
+-------------------------------------------fault_tag_form--------------------------------------
+Fault_Tag_Form:Block
+			      Signal  Fault_Tag:std_logic_vector(15 downto 0);
+			      Signal  Fault_C:std_logic_vector(15 downto 0);
+			      Signal  Fault_Mid:std_logic;  	
+			      Signal  PWMF_Reg:std_logic; 
+			      Begin
+					     PWMF_Reg<=PWM_FAULT1 when PWM_En='1' else
+					               '1';
+					            					            				           				 		    						   
+					     Fault_Tag<=('1',WD_Fault,'1',PWMF_Reg,'0','0','0','0','0','0','0','0','0','0','0','0');
+					
+					 ----------------------------�����źŵ��ж�--------------------------------------------
+					     Fault_Mid<='1' when Fault_Tag=x"F000" else           
+							          '0';                                     
+					 
+					     Fault_Data<=x"F000" when Fault_R='1' else
+					                 Fault_Tag when Fault_Mid'event and Fault_Mid='0' ;	         				            																						
+					
+					     PWM_Lock<=Fault_Mid;
+					     Relay_Lock<=Fault_Mid;
+
+					----------------------------�ж��ź��γ�-------------------------------------------
+					     Fault_C(0)<=Fault_Mid;			    
+		    		     Loop1:For i in 0 to 14 Generate						
+						        Fault_Delay:DQ port map(clkm,Fault_C(i),Fault_C(i+1));				
+		    			        End Generate Loop1;	
+			
+					     PDPINTA<='0' When (Fault_C(0)='0' and Fault_C(15)='1') Else
+						           '1';		   														
+		       End Block Fault_Tag_Form;
+---------------------------------------------fault_tag_form--------------------------------------
+------------------------------------------SW----------------------------------------
+parallel_communication:Block
+                       Begin                                                                                              
+                            Moudle_Number<=('0','0','0','0','0','0','0','0','0',SW(3),SW(2),SW(1),'0',SW(3),SW(2),SW(1));
+                            Moudle_level<=('0','0','0','0','0','0','0','0','0','0','0','0','0','0',SW(5),SW(4));
+							       Frefuency_switch<=('0','0','0','0','0','0','0','0','0','0','0','0','0','0','0',SW(6));
+                       End Block  parallel_communication;
+-----------------------------------------SW-------------------------------------------------------------------------   
+-----------------------------------------------ADC_Control---------------------------------------
+ADC_Convert_Program:Block
+						  Signal ADC_ConTag_Reg:std_logic_vector(0 to 7);
+						  Signal ADC_ConTag_Rst:std_logic;
+						  Signal    ADC_Counter:integer range 0 to 635;
+						  Signal ADC_ConTag_Sta:std_logic;
+						  Signal              K:integer range 0 to 8;
+						  Signal        Counter:integer range 0 to 501;
+					
+						  Signal   ADC_Data_CH0:RAM8_16;
+						  Signal   ADC_Data_CH1:RAM8_16;
+						  Signal   ADC_Data_CH2:RAM8_16;
+						  Signal   ADC_Data_CH3:RAM8_16;
+						  Signal   ADC_Data_CH4:RAM8_16;
+						  Signal   ADC_Data_CH5:RAM8_16;
+						  Signal   ADC_Data_CH6:RAM8_16;
+						  Signal   ADC_Data_CH7:RAM8_16;	
+						  Signal   ADC_Data_CH8:RAM8_16;
+						  Signal   ADC_Data_CH9:RAM8_16;
+						  Signal   ADC_Data_CH10:RAM8_16;
+						  Signal   ADC_Data_CH11:RAM8_16;
+						  Signal   ADC_Data_CH12:RAM8_16;
+						  Signal   ADC_Data_CH13:RAM8_16;
+						  Signal   ADC_Data_CH14:RAM8_16;
+						  Signal   ADC_Data_CH15:RAM8_16;											
+						  Begin
+					
+                    --------------------------------------------ADC Initial Reset----------------------------------------------------------------------------------------------------------------------					
+						       ADC_RESET<='1' when ADC_Reg=x"F0F0" else                    ----ADC Reset
+									         '0';									
+					     --------------------------------------12kHz synchrous Signal Generator-------------------------------------------------------------------------------------------------------					
+					          ADC_ConTag_Reg(0)<=clk_12k;					                       
+					                        						    				
+						       Loop1:For i in 0 to 6 Generate						
+						   			 ADC_ConTag_Delay:DQ port map(clk_60M,ADC_ConTag_Reg(i),ADC_ConTag_Reg(i+1));
+		    		                End Generate Loop1;			
+						       ADC_ConTag_Rst<='1' when ADC_ConTag_Reg(0)='1' and ADC_ConTag_Reg(7)='0' else
+						                       '0';							                      											      
+                    --------------------------------------------Divide Control Tag Generator-----------------------------------------------------------------------------------------------------------							
+						       ADC_Convert_START:process(ADC_ConTag_Rst,clk_60M)
+											          Begin
+												          If     ADC_ConTag_Rst='1'    Then
+														           ADC_Counter<=0;	          ADC_ConTag_Sta<='1';																	
+												          Else    
+															 If clk_60M'event and clk_60M='1' then
+																 Case ADC_counter is
+																		when      0=>ADC_Counter<=1;              ADC_ConTag_Sta<='1';     K<=0;                       
+																		when      1=>ADC_Counter<=2;              ADC_ConTag_Sta<='1';     K<=K+1;     
+																		when      2=>ADC_Counter<=3;              ADC_ConTag_Sta<='1';     
+																		when      3=>ADC_Counter<=4;              ADC_ConTag_Sta<='1';     
+																		when      4=>ADC_Counter<=5;              ADC_ConTag_Sta<='1';     
+																		when      5=>ADC_Counter<=6;              ADC_ConTag_Sta<='1';      
+																		when      6=>ADC_Counter<=7;              ADC_ConTag_Sta<='1';      
+																		when      7=>ADC_Counter<=8;              ADC_ConTag_Sta<='1';    
+																		when      8=>ADC_Counter<=9;              ADC_ConTag_Sta<='0'; 	   														
+																		when    635=>ADC_Counter<=1;              ADC_ConTag_Sta<='0';
+																		when others=>ADC_Counter<=ADC_Counter+1;  ADC_ConTag_Sta<='0';
+																 End Case;
+															 End If;
+														 End if; 
+													 End Process ADC_Convert_START;		 
+										  
+                    --------------------------------------------ADC Data Input program----------------------------------------------------------------------------------------------------------------- 					
+					      ADC_Convert_Pro:Process(clk_60M,ADC_ConTag_Sta)										
+										  Begin
+										    If    ADC_ConTag_Sta='1' Then                 
+																	 counter<=0;
+										    ElsIf ADC_ConTag_Sta='0' Then
+												If clk_60M'event and clk_60M='1' Then      
+													Case counter is
+														When      0=>counter<=counter+1; ADC_CONVST<='0'; ADC_CS<="11"; ADC_RD<='1';                      ------��ʼ��  (0.00us)
+														When      1=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="11"; ADC_RD<='1';                     	------��ʼ����(0.015625us)														
+														When    300=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="11"; ADC_RD<='1';                      ------��������(4.21875us)																					
+														When    301=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='1';                      ------Read_ready-----
+														
+														When    305=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';  
+														When    309=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';  ADC_Data_CH0(K)<=ADC_DA+x"8000";
+														When    313=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='1';                      	
+														
+														When    317=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';                      	
+														When    321=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';  ADC_Data_CH1(K)<=ADC_DA+x"8000";
+														When    325=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='1'; 
+														
+														When    329=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';                     	 
+														When    333=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';  ADC_Data_CH2(K)<=ADC_DA+x"8000";
+														When    337=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='1'; 
+														
+														When    341=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';                         
+														When    345=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';  ADC_Data_CH3(K)<=ADC_DA+x"8000";
+														When    349=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='1'; 
+														
+														When    353=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';                        
+														When    357=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';  ADC_Data_CH4(K)<=ADC_DA+x"8000";
+														When    361=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='1'; 
+														
+														When    365=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';                         
+														When    369=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';  ADC_Data_CH5(K)<=ADC_DA+x"8000";
+														When    373=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='1'; 
+																																										
+														When    377=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';                      	
+														When    381=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';  ADC_Data_CH6(K)<=ADC_DA+x"8000";
+														When    385=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='1';
+														
+														When    389=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';                        
+														When    393=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='0';  ADC_Data_CH7(K)<=ADC_DA+x"8000";
+														When    397=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="01"; ADC_RD<='1'; 
+										
+														When    401=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='1';									
+														When    405=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';  
+														When    409=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';  ADC_Data_CH8(K)<=ADC_DA+x"8000";
+														When    413=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='1';                      												
+													
+														When    417=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';                      	
+														When    421=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';  ADC_Data_CH9(K)<=ADC_DA+x"8000";
+														When    425=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='1'; 
+														
+														When    429=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';                     	 
+														When    433=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';  ADC_Data_CH10(K)<=ADC_DA+x"8000";
+														When    437=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='1'; 
+														
+														When    441=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';                         
+														When    445=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';  ADC_Data_CH11(K)<=ADC_DA+x"8000";
+														When    449=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='1'; 
+														
+														When    453=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';                        
+														When    457=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';  ADC_Data_CH12(K)<=ADC_DA+x"8000";
+														When    461=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='1'; 
+														
+														When    465=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';                         
+														When    469=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';  ADC_Data_CH13(K)<=ADC_DA+x"8000";
+														When    473=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='1'; 
+																																										
+														When    477=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';                      	
+														When    481=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';  ADC_Data_CH14(K)<=ADC_DA+x"8000";
+														When    485=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='1';
+														
+														When    489=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';                        
+														When    493=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='0';  ADC_Data_CH15(K)<=ADC_DA+x"8000";
+														When    497=>counter<=counter+1; ADC_CONVST<='1'; ADC_CS<="10"; ADC_RD<='1'; 				
+														
+														When    501=>counter<=501;       ADC_CONVST<='0'; ADC_CS<="11"; ADC_RD<='1';
+																												
+														When others=>counter<=counter+1; 
+													End Case;											
+												End If;
+										    End If;
+										  End Process ADC_Convert_Pro;		
+										  								  
+                    --------------------------------------------Final Data Gnerator---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------									            
+									ADC_Result_CH(0) <=("0000000000000000000"+ ADC_Data_CH0(8)+ ADC_Data_CH0(7)+ ADC_Data_CH0(6)+ ADC_Data_CH0(5)+ ADC_Data_CH0(4)+ ADC_Data_CH0(3)+ ADC_Data_CH0(2)+ ADC_Data_CH0(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);
+									ADC_Result_CH(1) <=("0000000000000000000"+ ADC_Data_CH1(8)+ ADC_Data_CH1(7)+ ADC_Data_CH1(6)+ ADC_Data_CH1(5)+ ADC_Data_CH1(4)+ ADC_Data_CH1(3)+ ADC_Data_CH1(2)+ ADC_Data_CH1(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);
+									ADC_Result_CH(2) <=("0000000000000000000"+ ADC_Data_CH2(8)+ ADC_Data_CH2(7)+ ADC_Data_CH2(6)+ ADC_Data_CH2(5)+ ADC_Data_CH2(4)+ ADC_Data_CH2(3)+ ADC_Data_CH2(2)+ ADC_Data_CH2(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);
+									ADC_Result_CH(3) <=("0000000000000000000"+ ADC_Data_CH3(8)+ ADC_Data_CH3(7)+ ADC_Data_CH3(6)+ ADC_Data_CH3(5)+ ADC_Data_CH3(4)+ ADC_Data_CH3(3)+ ADC_Data_CH3(2)+ ADC_Data_CH3(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);
+									ADC_Result_CH(4) <=("0000000000000000000"+ ADC_Data_CH4(8)+ ADC_Data_CH4(7)+ ADC_Data_CH4(6)+ ADC_Data_CH4(5)+ ADC_Data_CH4(4)+ ADC_Data_CH4(3)+ ADC_Data_CH4(2)+ ADC_Data_CH4(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);
+									ADC_Result_CH(5) <=("0000000000000000000"+ ADC_Data_CH5(8)+ ADC_Data_CH5(7)+ ADC_Data_CH5(6)+ ADC_Data_CH5(5)+ ADC_Data_CH5(4)+ ADC_Data_CH5(3)+ ADC_Data_CH5(2)+ ADC_Data_CH5(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);  					
+									ADC_Result_CH(6) <=("0000000000000000000"+ ADC_Data_CH6(8)+ ADC_Data_CH6(7)+ ADC_Data_CH6(6)+ ADC_Data_CH6(5)+ ADC_Data_CH6(4)+ ADC_Data_CH6(3)+ ADC_Data_CH6(2)+ ADC_Data_CH6(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);
+									ADC_Result_CH(7) <=("0000000000000000000"+ ADC_Data_CH7(8)+ ADC_Data_CH7(7)+ ADC_Data_CH7(6)+ ADC_Data_CH7(5)+ ADC_Data_CH7(4)+ ADC_Data_CH7(3)+ ADC_Data_CH7(2)+ ADC_Data_CH7(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);																														  
+									ADC_Result_CH(8) <=("0000000000000000000"+ ADC_Data_CH8(8)+ ADC_Data_CH8(7)+ ADC_Data_CH8(6)+ ADC_Data_CH8(5)+ ADC_Data_CH8(4)+ ADC_Data_CH8(3)+ ADC_Data_CH8(2)+ ADC_Data_CH8(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);
+									ADC_Result_CH(9) <=("0000000000000000000"+ ADC_Data_CH9(8)+ ADC_Data_CH9(7)+ ADC_Data_CH9(6)+ ADC_Data_CH9(5)+ ADC_Data_CH9(4)+ ADC_Data_CH9(3)+ ADC_Data_CH9(2)+ ADC_Data_CH9(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);
+									ADC_Result_CH(10)<=("0000000000000000000"+ ADC_Data_CH10(8)+ ADC_Data_CH10(7)+ ADC_Data_CH10(6)+ ADC_Data_CH10(5)+ ADC_Data_CH10(4)+ ADC_Data_CH10(3)+ ADC_Data_CH10(2)+ ADC_Data_CH10(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);
+									ADC_Result_CH(11)<=("0000000000000000000"+ ADC_Data_CH11(8)+ ADC_Data_CH11(7)+ ADC_Data_CH11(6)+ ADC_Data_CH11(5)+ ADC_Data_CH11(4)+ ADC_Data_CH11(3)+ ADC_Data_CH11(2)+ ADC_Data_CH11(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);
+									ADC_Result_CH(12)<=("0000000000000000000"+ ADC_Data_CH12(8)+ ADC_Data_CH12(7)+ ADC_Data_CH12(6)+ ADC_Data_CH12(5)+ ADC_Data_CH12(4)+ ADC_Data_CH12(3)+ ADC_Data_CH12(2)+ ADC_Data_CH12(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);
+									ADC_Result_CH(13)<=("0000000000000000000"+ ADC_Data_CH13(8)+ ADC_Data_CH13(7)+ ADC_Data_CH13(6)+ ADC_Data_CH13(5)+ ADC_Data_CH13(4)+ ADC_Data_CH13(3)+ ADC_Data_CH13(2)+ ADC_Data_CH13(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);  					
+									ADC_Result_CH(14)<=("0000000000000000000"+ ADC_Data_CH14(8)+ ADC_Data_CH14(7)+ ADC_Data_CH14(6)+ ADC_Data_CH14(5)+ ADC_Data_CH14(4)+ ADC_Data_CH14(3)+ ADC_Data_CH14(2)+ ADC_Data_CH14(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);
+									ADC_Result_CH(15)<=("0000000000000000000"+ ADC_Data_CH15(8)+ ADC_Data_CH15(7)+ ADC_Data_CH15(6)+ ADC_Data_CH15(5)+ ADC_Data_CH15(4)+ ADC_Data_CH15(3)+ ADC_Data_CH15(2)+ ADC_Data_CH15(1)) when (ADC_ConTag_Rst='1' and ADC_ConTag_Rst'event);							
+					End Block ADC_Convert_Program;
+-----------------------------------------------ADC_Control   -----------------------------------------------
+------------------------------------------------DATA_WR--------------------------------------------
+Parallel_DSP_WR:Block 
+                Signal    SxAD:std_logic_vector(15 downto 0);
+				    Begin
+						   SxAD<="010011000"&XA;		    				
+						   DSP_Write:Process(XWE,XZ0CS,SxAD,XDB)
+								  Begin									
+									If XZ0CS='0' Then
+										If XWE'event and XWE='1' Then    
+											Case SxAD is   
+												when x"4C00"=> Relay_Reg<=XDB;
+												when x"4C01"=> PWM_EN_Reg<=XDB;	
+                                    when x"4C04"=> ADC_Reg<=XDB;												
+												when  others=>Null;
+											End Case;
+										End If; 
+									Else
+										 XDB<="ZZZZZZZZZZZZZZZZ"; 
+									End If;
+								  End Process DSP_Write;
+					   
+						 DSP_Read:Process(XRD,XZ0CS,SxAD,XDB)
+								  Begin									
+									If XZ0CS='0' Then
+										If XRD'event and XRD='0' Then
+											Case SxAD is 
+												When x"4C00"=>XDB<=Fault_Data; 
+												When x"4C01"=>XDB<=ADC_Result_CH(0)(18 downto 3);      
+												When x"4C02"=>XDB<=ADC_Result_CH(1)(18 downto 3);      
+												When x"4C03"=>XDB<=ADC_Result_CH(2)(18 downto 3);      
+												When x"4C04"=>XDB<=ADC_Result_CH(3)(18 downto 3);     															
+												When x"4C05"=>XDB<=ADC_Result_CH(4)(18 downto 3);      
+												When x"4C06"=>XDB<=ADC_Result_CH(5)(18 downto 3);      
+												When x"4C07"=>XDB<=ADC_Result_CH(6)(18 downto 3);     
+												When x"4C08"=>XDB<=ADC_Result_CH(7)(18 downto 3); 
+												When x"4C09"=>XDB<=ADC_Result_CH(8)(18 downto 3);      
+												When x"4C0A"=>XDB<=ADC_Result_CH(9)(18 downto 3);      
+												When x"4C0B"=>XDB<=ADC_Result_CH(10)(18 downto 3);      
+												When x"4C0C"=>XDB<=ADC_Result_CH(11)(18 downto 3);     															
+												When x"4C0D"=>XDB<=ADC_Result_CH(12)(18 downto 3);      
+												When x"4C0E"=>XDB<=ADC_Result_CH(13)(18 downto 3);      
+												When x"4C0F"=>XDB<=ADC_Result_CH(14)(18 downto 3);     
+												When x"4C10"=>XDB<=ADC_Result_CH(15)(18 downto 3); 	
+												
+												When x"4C11"=>XDB<=x"7FEE";--AD_offset[0]
+												When x"4C12"=>XDB<=x"7FEE";--AD_offset[1]
+												When x"4C13"=>XDB<=x"7FEE";--AD_offset[2]
+												When x"4C14"=>XDB<=x"7FEE";--AD_offset[3]
+												When x"4C15"=>XDB<=x"7FEE";--AD_offset[4]
+												When x"4C16"=>XDB<=x"7FEE";--AD_offset[5]
+												When x"4C17"=>XDB<=x"7FEE";--AD_offset[6]
+												When x"4C18"=>XDB<=x"7FFB";--AD_offset[7]
+												When x"4C19"=>XDB<=x"7FF1";--AD_offset[8]
+												When x"4C1A"=>XDB<=x"7FFD";--AD_offset[9]
+												When x"4C1B"=>XDB<=x"7E18";--AD_offset[10]
+												When x"4C1C"=>XDB<=x"7EF2";--AD_offset[11]
+
+												When x"4C1D"=>XDB<=x"7FFD";--AD_offset[12]
+												When x"4C1E"=>XDB<=x"7FFD";--AD_offset[13]
+												When x"4C1F"=>XDB<=x"7FFD";--AD_offset[14]
+												When x"4C20"=>XDB<=x"7FFD";--AD_offset[15]
+										
+								            When x"4C21"=>XDB<=x"802B";--Gain_AD[0]
+												When x"4C22"=>XDB<=x"3AA8";
+												When x"4C23"=>XDB<=x"802B";--Gain_AD[1]
+												When x"4C24"=>XDB<=x"3AA8";	
+											   When x"4C25"=>XDB<=x"30A0";--Gain_AD[2]
+												When x"4C26"=>XDB<=x"3AA7";
+												
+												When x"4C27"=>XDB<=x"E74F";--Gain_AD[3]
+												When x"4C28"=>XDB<=x"3E22";
+												
+										      When x"4C29"=>XDB<=x"E74F";--Gain_AD[4]
+												When x"4C2A"=>XDB<=x"3E22";		
+										      When x"4C2B"=>XDB<=x"502B";--Gain_AD[5]
+												When x"4C2C"=>XDB<=x"3E23";		
+										      When x"4C2D"=>XDB<=x"E74F";--Gain_AD[6]
+												When x"4C2E"=>XDB<=x"3E22";
+								
+				                        When x"4C2F"=>XDB<=x"6AF8";--Gain_AD[7]
+												When x"4C30"=>XDB<=x"3CA8";		
+										      When x"4C31"=>XDB<=x"92F7";--Gain_AD[8]
+												When x"4C32"=>XDB<=x"3CA7";		
+										      When x"4C33"=>XDB<=x"C140";--Gain_AD[9]
+												When x"4C34"=>XDB<=x"3CA6";				
+						
+						                  When x"4C35"=>XDB<=x"4CA5";--Gain_AD[10]
+												When x"4C36"=>XDB<=x"3CCA";		
+										      When x"4C37"=>XDB<=x"8B8F";--Gain_AD[11]
+												When x"4C38"=>XDB<=x"3CCA";
+												
+										      When x"4C39"=>XDB<=x"37F4";--Gain_AD[12]
+												When x"4C3A"=>XDB<=x"39A1";
+											   When x"4C3B"=>XDB<=x"37F4";--Gain_AD[13]
+												When x"4C3C"=>XDB<=x"39A1";
+											   When x"4C3D"=>XDB<=x"37F4";--Gain_AD[14]
+												When x"4C3E"=>XDB<=x"39A1";
+											   When x"4C3F"=>XDB<=x"37F4";--Gain_AD[15]
+												When x"4C40"=>XDB<=x"39A1";	
+												
+                                    When x"4C60"=>XDB<=Moudle_Number;
+						                  When x"4C61"=>XDB<=Moudle_level;
+                                    When x"4C62"=>XDB<=Frefuency_switch;	                                											
+																											   										 												
+												When  others=>XDB<="ZZZZZZZZZZZZZZZZ";
+											End Case;  	  
+										End If;
+									Else
+										XDB<="ZZZZZZZZZZZZZZZZ";
+									End If;
+								  End Process DSP_Read;	
+								  								
+						   													
+				End Block Parallel_DSP_WR; 
+-----------------------------------------------DATA_WR---------------------------------------------
+-----------------------------------------------PWM_Distribute---------------------------------------------
+PWM_Control:Block
+			   Begin										                                       
+					PWM_En<=C3_TRIP;
+					
+					PWM_En_A<=PWM_EN_Reg(0) and PWM_EN_Reg(8); 
+					PWM_En_B<=PWM_EN_Reg(1) and PWM_EN_Reg(9); 					
+					PWM_En_C<=PWM_EN_Reg(2) and PWM_EN_Reg(10); 
+						       			
+					---------------------------phase A--------------------------------
+					PWM_DR(12)<=EPWM(1) and (Not EPWM(2)) and PWM_En and PWM_En_A and PWM_Lock;--PWM1--IGBT1
+					PWM_DR(10)<=EPWM(2) and (Not EPWM(1)) and PWM_En and PWM_En_A and PWM_Lock;--PWM4--IGBT3
+					PWM_DR(9)<=EPWM(3) and (Not EPWM(4)) and PWM_En and PWM_En_A and PWM_Lock;---PWM3--IGBT4
+					PWM_DR(11)<=EPWM(4) and (Not EPWM(3)) and PWM_En and PWM_En_A and PWM_Lock;--PWM2--IGBT2
+					
+					-----------------------------phase B--------------------------------
+					PWM_DR(8)<=EPWM(5) and (Not EPWM(6)) and PWM_En and PWM_En_B and PWM_Lock;--PWM1--IGBT1
+					PWM_DR(6)<=EPWM(6) and (Not EPWM(5)) and PWM_En and PWM_En_B and PWM_Lock;--PWM4--IGBT3
+					PWM_DR(5)<=EPWM(7) and (Not EPWM(8)) and PWM_En and PWM_En_B and PWM_Lock;--PWM3--IGBT4
+					PWM_DR(7)<=EPWM(8) and (Not EPWM(7)) and PWM_En and PWM_En_B and PWM_Lock;--PWM2--IGBT2	
+					
+					-----------------------------phase C--------------------------------
+					PWM_DR(4)<=EPWM(9)  and (Not EPWM(10)) and PWM_En and PWM_En_C and PWM_Lock;--PWM1--IGBT1
+					PWM_DR(2)<=EPWM(10) and (Not EPWM(9))  and PWM_En and PWM_En_C and PWM_Lock;--PWM4--IGBT3
+					PWM_DR(1)<=EPWM(11) and (Not EPWM(12)) and PWM_En and PWM_En_C and PWM_Lock;--PWM3--IGBT4
+					PWM_DR(3)<=EPWM(12) and (Not EPWM(11)) and PWM_En and PWM_En_C and PWM_Lock;--PWM2--IGBT2
+					
+					PWM_RESET<=Fault_R;						
+															
+			End Block PWM_Control;
+-----------------------------------------------PWM_Distribute---------------------------------------------
+-----------------------------------------------Relay/TSC control----------------------------------------------
+Relay_Control:Block
+           
+			     Begin
+						Relay_EN<=C5_TRIP;
+						C6_TRIP<=NOT RELAYIN;
+						
+						RELAYOUT(1)<=Relay_Reg(0) and Relay_Reg(8)  and Relay_EN and Relay_Lock;--SWA
+						RELAYOUT(2)<=Relay_Reg(1) and Relay_Reg(9)  and Relay_EN and Relay_Lock;--SWB
+						RELAYOUT(3)<=Relay_Reg(2) and Relay_Reg(10) and Relay_EN and Relay_Lock;--SWC
+						RELAYOUT(4)<=Relay_Reg(3) and Relay_Reg(11) and Relay_EN and Relay_Lock;--SWFAN
+		
+			     End Block Relay_Control;
+-----------------------------------------------Relay/TSC control----------------------------------------------
+-----------------------------------------------useless pins-----------------------------------------------
+Unused_pins:Block
+            Begin  
+                 C4_TRIP<='Z';
+            End Block Unused_pins; 
+--------------------------------------------------------------------------------------------------------------------
+
+End RTL; 

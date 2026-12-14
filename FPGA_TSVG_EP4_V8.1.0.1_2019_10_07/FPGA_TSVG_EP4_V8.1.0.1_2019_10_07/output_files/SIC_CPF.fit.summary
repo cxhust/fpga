@@ -1,0 +1,16 @@
+Fitter Status : Successful - Mon Dec 14 14:13:12 2026
+Quartus Prime Version : 22.1std.1 Build 917 02/14/2023 SC Lite Edition
+Revision Name : SIC_CPF
+Top-level Entity Name : SIC_CPF
+Family : Cyclone IV E
+Device : EP4CE10F17I7
+Timing Models : Final
+Total logic elements : 3,805 / 10,320 ( 37 % )
+    Total combinational functions : 2,891 / 10,320 ( 28 % )
+    Dedicated logic registers : 2,501 / 10,320 ( 24 % )
+Total registers : 2501
+Total pins : 139 / 180 ( 77 % )
+Total virtual pins : 0
+Total memory bits : 0 / 423,936 ( 0 % )
+Embedded Multiplier 9-bit elements : 0 / 46 ( 0 % )
+Total PLLs : 1 / 2 ( 50 % )

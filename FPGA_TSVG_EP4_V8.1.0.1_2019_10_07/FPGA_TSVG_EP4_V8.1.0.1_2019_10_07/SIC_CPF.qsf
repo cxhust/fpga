@@ -1,0 +1,206 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 1991-2013 Altera Corporation
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and its AMPP partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License 
+# Subscription Agreement, Altera MegaCore Function License 
+# Agreement, or other applicable license agreement, including, 
+# without limitation, that your use is for the sole purpose of 
+# programming logic devices manufactured by Altera and sold by 
+# Altera or its authorized distributors.  Please refer to the 
+# applicable agreement for further details.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus II 32-bit
+# Version 13.0.0 Build 156 04/24/2013 SJ Full Version
+# Date created = 22:48:28  September 21, 2018
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		SIC_CPF_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Altera recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus II software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE10F17I7
+set_global_assignment -name TOP_LEVEL_ENTITY SIC_CPF
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 13.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "22:48:28  SEPTEMBER 21, 2018"
+set_global_assignment -name LAST_QUARTUS_VERSION 13.1
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP "-40"
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 100
+set_global_assignment -name DEVICE_FILTER_PIN_COUNT 256
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name EDA_SIMULATION_TOOL "<None>"
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "2.5 V"
+set_global_assignment -name USE_CONFIGURATION_DEVICE ON
+set_global_assignment -name CRC_ERROR_OPEN_DRAIN OFF
+set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_global_assignment -name OUTPUT_IO_TIMING_NEAR_END_VMEAS "HALF VCCIO" -rise
+set_global_assignment -name OUTPUT_IO_TIMING_NEAR_END_VMEAS "HALF VCCIO" -fall
+set_global_assignment -name OUTPUT_IO_TIMING_FAR_END_VMEAS "HALF SIGNAL SWING" -rise
+set_global_assignment -name OUTPUT_IO_TIMING_FAR_END_VMEAS "HALF SIGNAL SWING" -fall
+set_location_assignment PIN_E1 -to clk
+set_location_assignment PIN_R9 -to XZ0CS
+set_location_assignment PIN_P9 -to XWE
+set_location_assignment PIN_T9 -to XRD
+set_location_assignment PIN_R8 -to XINT1
+set_location_assignment PIN_T10 -to XDB[15]
+set_location_assignment PIN_R10 -to XDB[14]
+set_location_assignment PIN_M10 -to XDB[13]
+set_location_assignment PIN_T11 -to XDB[12]
+set_location_assignment PIN_R11 -to XDB[11]
+set_location_assignment PIN_P11 -to XDB[10]
+set_location_assignment PIN_N11 -to XDB[9]
+set_location_assignment PIN_T12 -to XDB[8]
+set_location_assignment PIN_R12 -to XDB[7]
+set_location_assignment PIN_N12 -to XDB[6]
+set_location_assignment PIN_T13 -to XDB[5]
+set_location_assignment PIN_R13 -to XDB[4]
+set_location_assignment PIN_N13 -to XDB[3]
+set_location_assignment PIN_T14 -to XDB[2]
+set_location_assignment PIN_R14 -to XDB[1]
+set_location_assignment PIN_T15 -to XDB[0]
+set_location_assignment PIN_R16 -to XA[15]
+set_location_assignment PIN_P14 -to XA[14]
+set_location_assignment PIN_N14 -to XA[13]
+set_location_assignment PIN_P15 -to XA[12]
+set_location_assignment PIN_M12 -to XA[11]
+set_location_assignment PIN_P16 -to XA[10]
+set_location_assignment PIN_N15 -to XA[9]
+set_location_assignment PIN_N16 -to XA[8]
+set_location_assignment PIN_M11 -to XA[7]
+set_location_assignment PIN_L12 -to XA[6]
+set_location_assignment PIN_M15 -to XA[5]
+set_location_assignment PIN_L11 -to XA[4]
+set_location_assignment PIN_M16 -to XA[3]
+set_location_assignment PIN_L14 -to XA[2]
+set_location_assignment PIN_K12 -to XA[1]
+set_location_assignment PIN_K11 -to XA[0]
+set_location_assignment PIN_D16 -to TRIP6
+set_location_assignment PIN_D14 -to TRIP5
+set_location_assignment PIN_D15 -to TRIP4
+set_location_assignment PIN_K15 -to TRIP3
+set_location_assignment PIN_J14 -to TRIP2
+set_location_assignment PIN_J13 -to TRIP1
+set_location_assignment PIN_N8 -to S[6]
+set_location_assignment PIN_T7 -to S[5]
+set_location_assignment PIN_P8 -to S[4]
+set_location_assignment PIN_R7 -to S[3]
+set_location_assignment PIN_T8 -to S[2]
+set_location_assignment PIN_N9 -to S[1]
+set_location_assignment PIN_A2 -to SW[6]
+set_location_assignment PIN_A3 -to SW[5]
+set_location_assignment PIN_B3 -to SW[4]
+set_location_assignment PIN_A4 -to SW[3]
+set_location_assignment PIN_B4 -to SW[2]
+set_location_assignment PIN_A5 -to SW[1]
+set_location_assignment PIN_A9 -to RELAYOUT[7]
+set_location_assignment PIN_B8 -to RELAYOUT[6]
+set_location_assignment PIN_A8 -to RELAYOUT[5]
+set_location_assignment PIN_B7 -to RELAYOUT[4]
+set_location_assignment PIN_A7 -to RELAYOUT[3]
+set_location_assignment PIN_B6 -to RELAYOUT[2]
+set_location_assignment PIN_A6 -to RELAYOUT[1]
+set_location_assignment PIN_B5 -to RELAYIN
+set_location_assignment PIN_F3 -to PWM_RESET
+set_location_assignment PIN_D1 -to PWM_FAULT1
+set_location_assignment PIN_J15 -to PDPINTA
+set_location_assignment PIN_D3 -to LED[4]
+set_location_assignment PIN_C3 -to LED[3]
+set_location_assignment PIN_C2 -to LED[2]
+set_location_assignment PIN_B1 -to LED[1]
+set_location_assignment PIN_R6 -to FPGA_TSC[18]
+set_location_assignment PIN_T6 -to FPGA_TSC[17]
+set_location_assignment PIN_P6 -to FPGA_TSC[16]
+set_location_assignment PIN_R5 -to FPGA_TSC[15]
+set_location_assignment PIN_T5 -to FPGA_TSC[14]
+set_location_assignment PIN_N6 -to FPGA_TSC[13]
+set_location_assignment PIN_R4 -to FPGA_TSC[12]
+set_location_assignment PIN_N5 -to FPGA_TSC[11]
+set_location_assignment PIN_T4 -to FPGA_TSC[10]
+set_location_assignment PIN_R3 -to FPGA_TSC[9]
+set_location_assignment PIN_T3 -to FPGA_TSC[8]
+set_location_assignment PIN_T2 -to FPGA_TSC[7]
+set_location_assignment PIN_R1 -to FPGA_TSC[6]
+set_location_assignment PIN_P2 -to FPGA_TSC[5]
+set_location_assignment PIN_P3 -to FPGA_TSC[4]
+set_location_assignment PIN_P1 -to FPGA_TSC[3]
+set_location_assignment PIN_N3 -to FPGA_TSC[2]
+set_location_assignment PIN_N2 -to FPGA_TSC[1]
+set_location_assignment PIN_N1 -to FPGA_PWM[12]
+set_location_assignment PIN_L3 -to FPGA_PWM[11]
+set_location_assignment PIN_L2 -to FPGA_PWM[10]
+set_location_assignment PIN_L1 -to FPGA_PWM[9]
+set_location_assignment PIN_K2 -to FPGA_PWM[8]
+set_location_assignment PIN_K1 -to FPGA_PWM[7]
+set_location_assignment PIN_J2 -to FPGA_PWM[6]
+set_location_assignment PIN_J1 -to FPGA_PWM[5]
+set_location_assignment PIN_G1 -to FPGA_PWM[4]
+set_location_assignment PIN_G2 -to FPGA_PWM[3]
+set_location_assignment PIN_F1 -to FPGA_PWM[2]
+set_location_assignment PIN_F2 -to FPGA_PWM[1]
+set_location_assignment PIN_C14 -to DSP_PWM[12]
+set_location_assignment PIN_C16 -to DSP_PWM[11]
+set_location_assignment PIN_C15 -to DSP_PWM[10]
+set_location_assignment PIN_B16 -to DSP_PWM[9]
+set_location_assignment PIN_A15 -to DSP_PWM[8]
+set_location_assignment PIN_B14 -to DSP_PWM[7]
+set_location_assignment PIN_J16 -to DSP_PWM[6]
+set_location_assignment PIN_G16 -to DSP_PWM[5]
+set_location_assignment PIN_G15 -to DSP_PWM[4]
+set_location_assignment PIN_F16 -to DSP_PWM[3]
+set_location_assignment PIN_F15 -to DSP_PWM[2]
+set_location_assignment PIN_F14 -to DSP_PWM[1]
+set_location_assignment PIN_F13 -to CAP6
+set_location_assignment PIN_D5 -to ADC_RESET
+set_location_assignment PIN_D6 -to ADC_RD
+set_location_assignment PIN_B13 -to ADC_DA[15]
+set_location_assignment PIN_A13 -to ADC_DA[14]
+set_location_assignment PIN_D12 -to ADC_DA[13]
+set_location_assignment PIN_B12 -to ADC_DA[12]
+set_location_assignment PIN_A12 -to ADC_DA[11]
+set_location_assignment PIN_D11 -to ADC_DA[10]
+set_location_assignment PIN_C11 -to ADC_DA[9]
+set_location_assignment PIN_B11 -to ADC_DA[8]
+set_location_assignment PIN_A11 -to ADC_DA[7]
+set_location_assignment PIN_B10 -to ADC_DA[6]
+set_location_assignment PIN_A10 -to ADC_DA[5]
+set_location_assignment PIN_B9 -to ADC_DA[4]
+set_location_assignment PIN_C9 -to ADC_DA[3]
+set_location_assignment PIN_D9 -to ADC_DA[2]
+set_location_assignment PIN_C8 -to ADC_DA[1]
+set_location_assignment PIN_D8 -to ADC_DA[0]
+set_location_assignment PIN_A14 -to ADC_CS[1]
+set_location_assignment PIN_C6 -to ADC_CS[0]
+set_location_assignment PIN_D4 -to ADC_CONVST
+set_location_assignment PIN_E16 -to CAP5
+set_location_assignment PIN_E15 -to CAP4
+set_location_assignment PIN_L16 -to CAP3
+set_location_assignment PIN_L15 -to CAP2
+set_location_assignment PIN_K16 -to CAP1
+set_global_assignment -name CYCLONEIII_CONFIGURATION_DEVICE EPCS4
+set_global_assignment -name VHDL_FILE SIC_CPF.vhd
+set_global_assignment -name VHDL_FILE Watch_Dog.vhd
+set_global_assignment -name VHDL_FILE DQ.vhd
+set_global_assignment -name QIP_FILE PLL30_150M.qip
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

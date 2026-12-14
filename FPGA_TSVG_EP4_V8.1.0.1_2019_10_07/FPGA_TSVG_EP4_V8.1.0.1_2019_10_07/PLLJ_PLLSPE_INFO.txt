@@ -1,0 +1,5 @@
+PLL_Name	PLL30_150M:\PLL_60M_120M:PLL_Generation|altpll:altpll_component|PLL30_150M_altpll:auto_generated|pll1
+PLLJITTER	32
+PLLSPEmax	84
+PLLSPEmin	-53
+

@@ -1,0 +1,537 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "RELAYOUT[1]",
+					"strict" : false
+				},
+				{
+					"name" : "RELAYOUT[2]",
+					"strict" : false
+				},
+				{
+					"name" : "RELAYOUT[3]",
+					"strict" : false
+				},
+				{
+					"name" : "RELAYOUT[4]",
+					"strict" : false
+				},
+				{
+					"name" : "RELAYOUT[5]",
+					"strict" : false
+				},
+				{
+					"name" : "RELAYOUT[6]",
+					"strict" : false
+				},
+				{
+					"name" : "RELAYOUT[7]",
+					"strict" : false
+				},
+				{
+					"name" : "LED[1]",
+					"strict" : false
+				},
+				{
+					"name" : "LED[2]",
+					"strict" : false
+				},
+				{
+					"name" : "LED[3]",
+					"strict" : false
+				},
+				{
+					"name" : "LED[4]",
+					"strict" : false
+				},
+				{
+					"name" : "PWM_RESET",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_PWM[1]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_PWM[2]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_PWM[3]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_PWM[4]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_PWM[5]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_PWM[6]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_PWM[7]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_PWM[8]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_PWM[9]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_PWM[10]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_PWM[11]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_PWM[12]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[1]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[2]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[3]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[4]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[5]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[6]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[7]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[8]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[9]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[10]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[11]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[12]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[13]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[14]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[15]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[16]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[17]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_TSC[18]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_CS[0]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_CS[1]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_RD",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_RESET",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_CONVST",
+					"strict" : false
+				},
+				{
+					"name" : "PDPINTA",
+					"strict" : false
+				},
+				{
+					"name" : "XINT1",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[0]",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[1]",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[2]",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[3]",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[4]",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[5]",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[6]",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[7]",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[8]",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[9]",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[10]",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[11]",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[12]",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[13]",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[14]",
+					"strict" : false
+				},
+				{
+					"name" : "XDB[15]",
+					"strict" : false
+				},
+				{
+					"name" : "TRIP5",
+					"strict" : false
+				},
+				{
+					"name" : "TRIP3",
+					"strict" : false
+				},
+				{
+					"name" : "TRIP4",
+					"strict" : false
+				},
+				{
+					"name" : "TRIP1",
+					"strict" : false
+				},
+				{
+					"name" : "DSP_PWM[9]",
+					"strict" : false
+				},
+				{
+					"name" : "DSP_PWM[10]",
+					"strict" : false
+				},
+				{
+					"name" : "DSP_PWM[12]",
+					"strict" : false
+				},
+				{
+					"name" : "DSP_PWM[11]",
+					"strict" : false
+				},
+				{
+					"name" : "DSP_PWM[5]",
+					"strict" : false
+				},
+				{
+					"name" : "DSP_PWM[6]",
+					"strict" : false
+				},
+				{
+					"name" : "DSP_PWM[8]",
+					"strict" : false
+				},
+				{
+					"name" : "DSP_PWM[7]",
+					"strict" : false
+				},
+				{
+					"name" : "DSP_PWM[1]",
+					"strict" : false
+				},
+				{
+					"name" : "DSP_PWM[2]",
+					"strict" : false
+				},
+				{
+					"name" : "DSP_PWM[4]",
+					"strict" : false
+				},
+				{
+					"name" : "DSP_PWM[3]",
+					"strict" : false
+				},
+				{
+					"name" : "RELAYIN",
+					"strict" : false
+				},
+				{
+					"name" : "PWM_FAULT1",
+					"strict" : false
+				},
+				{
+					"name" : "XWE",
+					"strict" : false
+				},
+				{
+					"name" : "XA[3]",
+					"strict" : false
+				},
+				{
+					"name" : "XA[2]",
+					"strict" : false
+				},
+				{
+					"name" : "XA[4]",
+					"strict" : false
+				},
+				{
+					"name" : "XA[7]",
+					"strict" : false
+				},
+				{
+					"name" : "XA[8]",
+					"strict" : false
+				},
+				{
+					"name" : "XA[9]",
+					"strict" : false
+				},
+				{
+					"name" : "XA[10]",
+					"strict" : false
+				},
+				{
+					"name" : "XA[14]",
+					"strict" : false
+				},
+				{
+					"name" : "XA[11]",
+					"strict" : false
+				},
+				{
+					"name" : "XA[12]",
+					"strict" : false
+				},
+				{
+					"name" : "XA[13]",
+					"strict" : false
+				},
+				{
+					"name" : "XA[15]",
+					"strict" : false
+				},
+				{
+					"name" : "XA[0]",
+					"strict" : false
+				},
+				{
+					"name" : "XA[6]",
+					"strict" : false
+				},
+				{
+					"name" : "XA[1]",
+					"strict" : false
+				},
+				{
+					"name" : "XA[5]",
+					"strict" : false
+				},
+				{
+					"name" : "XZ0CS",
+					"strict" : false
+				},
+				{
+					"name" : "clk",
+					"strict" : false
+				},
+				{
+					"name" : "TRIP2",
+					"strict" : false
+				},
+				{
+					"name" : "S[1]",
+					"strict" : false
+				},
+				{
+					"name" : "SW[4]",
+					"strict" : false
+				},
+				{
+					"name" : "SW[6]",
+					"strict" : false
+				},
+				{
+					"name" : "SW[1]",
+					"strict" : false
+				},
+				{
+					"name" : "XRD",
+					"strict" : false
+				},
+				{
+					"name" : "S[2]",
+					"strict" : false
+				},
+				{
+					"name" : "SW[5]",
+					"strict" : false
+				},
+				{
+					"name" : "SW[2]",
+					"strict" : false
+				},
+				{
+					"name" : "SW[3]",
+					"strict" : false
+				},
+				{
+					"name" : "S[3]",
+					"strict" : false
+				},
+				{
+					"name" : "S[4]",
+					"strict" : false
+				},
+				{
+					"name" : "S[5]",
+					"strict" : false
+				},
+				{
+					"name" : "S[6]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[0]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[1]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[2]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[3]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[4]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[5]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[6]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[7]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[8]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[9]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[10]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[11]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[12]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[13]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[14]",
+					"strict" : false
+				},
+				{
+					"name" : "ADC_DA[15]",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

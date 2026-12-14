@@ -1,0 +1,341 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 100C Model Setup 'clk_15k'
+Slack : -5.811
+TNS   : -1185.750
+
+Type  : Slow 1200mV 100C Model Setup 'XRD'
+Slack : -5.286
+TNS   : -76.042
+
+Type  : Slow 1200mV 100C Model Setup '\PLL_60M_120M:PLL_Generation|altpll_component|auto_generated|pll1|clk[1]'
+Slack : -1.765
+TNS   : -8.487
+
+Type  : Slow 1200mV 100C Model Setup 'clkm'
+Slack : -1.420
+TNS   : -12.539
+
+Type  : Slow 1200mV 100C Model Setup 'clk'
+Slack : -0.029
+TNS   : -0.029
+
+Type  : Slow 1200mV 100C Model Setup 'PWM_FAULT1'
+Slack : 0.463
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Hold 'clk'
+Slack : -0.590
+TNS   : -1.129
+
+Type  : Slow 1200mV 100C Model Hold 'XRD'
+Slack : -0.552
+TNS   : -0.781
+
+Type  : Slow 1200mV 100C Model Hold 'PWM_FAULT1'
+Slack : -0.521
+TNS   : -0.676
+
+Type  : Slow 1200mV 100C Model Hold 'clkm'
+Slack : -0.339
+TNS   : -0.339
+
+Type  : Slow 1200mV 100C Model Hold 'clk_15k'
+Slack : 0.232
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Hold '\PLL_60M_120M:PLL_Generation|altpll_component|auto_generated|pll1|clk[1]'
+Slack : 0.404
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Recovery '\PLL_60M_120M:PLL_Generation|altpll_component|auto_generated|pll1|clk[1]'
+Slack : -2.929
+TNS   : -25.834
+
+Type  : Slow 1200mV 100C Model Recovery 'Watch_Dog:\WatchDog_Kick:Dsp_Kick_WD|Int_M'
+Slack : -2.092
+TNS   : -2.092
+
+Type  : Slow 1200mV 100C Model Recovery 'clkm'
+Slack : -0.808
+TNS   : -8.080
+
+Type  : Slow 1200mV 100C Model Recovery 'PWM_FAULT1'
+Slack : 0.008
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Removal 'PWM_FAULT1'
+Slack : 0.000
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Removal 'clkm'
+Slack : 1.320
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Removal '\PLL_60M_120M:PLL_Generation|altpll_component|auto_generated|pll1|clk[1]'
+Slack : 1.600
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Removal 'Watch_Dog:\WatchDog_Kick:Dsp_Kick_WD|Int_M'
+Slack : 2.590
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'XWE'
+Slack : -3.000
+TNS   : -64.680
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'XRD'
+Slack : -3.000
+TNS   : -44.120
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'PWM_FAULT1'
+Slack : -3.000
+TNS   : -6.855
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'clk_15k'
+Slack : -1.285
+TNS   : -328.960
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'clkm'
+Slack : -1.285
+TNS   : -79.670
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'Watch_Dog:\WatchDog_Kick:Dsp_Kick_WD|Int_M'
+Slack : -1.285
+TNS   : -1.285
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width '\PLL_60M_120M:PLL_Generation|altpll_component|auto_generated|pll1|clk[1]'
+Slack : 8.067
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'clk'
+Slack : 16.397
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Setup 'clk_15k'
+Slack : -5.220
+TNS   : -1076.520
+
+Type  : Slow 1200mV -40C Model Setup 'XRD'
+Slack : -4.787
+TNS   : -68.340
+
+Type  : Slow 1200mV -40C Model Setup '\PLL_60M_120M:PLL_Generation|altpll_component|auto_generated|pll1|clk[1]'
+Slack : -1.354
+TNS   : -6.509
+
+Type  : Slow 1200mV -40C Model Setup 'clkm'
+Slack : -1.107
+TNS   : -8.605
+
+Type  : Slow 1200mV -40C Model Setup 'clk'
+Slack : -0.066
+TNS   : -0.066
+
+Type  : Slow 1200mV -40C Model Setup 'PWM_FAULT1'
+Slack : 0.172
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Hold 'clk'
+Slack : -0.567
+TNS   : -1.072
+
+Type  : Slow 1200mV -40C Model Hold 'PWM_FAULT1'
+Slack : -0.356
+TNS   : -0.409
+
+Type  : Slow 1200mV -40C Model Hold 'XRD'
+Slack : -0.311
+TNS   : -0.376
+
+Type  : Slow 1200mV -40C Model Hold 'clkm'
+Slack : -0.188
+TNS   : -0.188
+
+Type  : Slow 1200mV -40C Model Hold '\PLL_60M_120M:PLL_Generation|altpll_component|auto_generated|pll1|clk[1]'
+Slack : 0.318
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Hold 'clk_15k'
+Slack : 0.325
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Recovery '\PLL_60M_120M:PLL_Generation|altpll_component|auto_generated|pll1|clk[1]'
+Slack : -2.327
+TNS   : -20.174
+
+Type  : Slow 1200mV -40C Model Recovery 'Watch_Dog:\WatchDog_Kick:Dsp_Kick_WD|Int_M'
+Slack : -1.672
+TNS   : -1.672
+
+Type  : Slow 1200mV -40C Model Recovery 'clkm'
+Slack : -0.579
+TNS   : -5.790
+
+Type  : Slow 1200mV -40C Model Recovery 'PWM_FAULT1'
+Slack : -0.054
+TNS   : -0.054
+
+Type  : Slow 1200mV -40C Model Removal 'PWM_FAULT1'
+Slack : 0.164
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Removal 'clkm'
+Slack : 1.148
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Removal '\PLL_60M_120M:PLL_Generation|altpll_component|auto_generated|pll1|clk[1]'
+Slack : 1.182
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Removal 'Watch_Dog:\WatchDog_Kick:Dsp_Kick_WD|Int_M'
+Slack : 2.226
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'XWE'
+Slack : -3.000
+TNS   : -64.680
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'XRD'
+Slack : -3.000
+TNS   : -44.120
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'PWM_FAULT1'
+Slack : -3.000
+TNS   : -6.855
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'clk_15k'
+Slack : -1.285
+TNS   : -328.960
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'clkm'
+Slack : -1.285
+TNS   : -79.670
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'Watch_Dog:\WatchDog_Kick:Dsp_Kick_WD|Int_M'
+Slack : -1.285
+TNS   : -1.285
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width '\PLL_60M_120M:PLL_Generation|altpll_component|auto_generated|pll1|clk[1]'
+Slack : 8.031
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'clk'
+Slack : 16.420
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Setup 'clk_15k'
+Slack : -2.850
+TNS   : -547.136
+
+Type  : Fast 1200mV -40C Model Setup 'XRD'
+Slack : -1.996
+TNS   : -27.637
+
+Type  : Fast 1200mV -40C Model Setup '\PLL_60M_120M:PLL_Generation|altpll_component|auto_generated|pll1|clk[1]'
+Slack : -0.868
+TNS   : -4.232
+
+Type  : Fast 1200mV -40C Model Setup 'clkm'
+Slack : -0.467
+TNS   : -0.764
+
+Type  : Fast 1200mV -40C Model Setup 'clk'
+Slack : 0.010
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Setup 'PWM_FAULT1'
+Slack : 0.682
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Hold 'XRD'
+Slack : -0.837
+TNS   : -4.311
+
+Type  : Fast 1200mV -40C Model Hold 'clk'
+Slack : -0.401
+TNS   : -0.791
+
+Type  : Fast 1200mV -40C Model Hold 'PWM_FAULT1'
+Slack : -0.315
+TNS   : -0.614
+
+Type  : Fast 1200mV -40C Model Hold 'clkm'
+Slack : -0.244
+TNS   : -0.244
+
+Type  : Fast 1200mV -40C Model Hold 'clk_15k'
+Slack : -0.083
+TNS   : -0.745
+
+Type  : Fast 1200mV -40C Model Hold '\PLL_60M_120M:PLL_Generation|altpll_component|auto_generated|pll1|clk[1]'
+Slack : 0.176
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Recovery '\PLL_60M_120M:PLL_Generation|altpll_component|auto_generated|pll1|clk[1]'
+Slack : -1.478
+TNS   : -13.232
+
+Type  : Fast 1200mV -40C Model Recovery 'Watch_Dog:\WatchDog_Kick:Dsp_Kick_WD|Int_M'
+Slack : -0.467
+TNS   : -0.467
+
+Type  : Fast 1200mV -40C Model Recovery 'clkm'
+Slack : 0.149
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Recovery 'PWM_FAULT1'
+Slack : 0.534
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Removal 'PWM_FAULT1'
+Slack : -0.192
+TNS   : -0.451
+
+Type  : Fast 1200mV -40C Model Removal 'clkm'
+Slack : 0.608
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Removal '\PLL_60M_120M:PLL_Generation|altpll_component|auto_generated|pll1|clk[1]'
+Slack : 0.738
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Removal 'Watch_Dog:\WatchDog_Kick:Dsp_Kick_WD|Int_M'
+Slack : 1.217
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'XWE'
+Slack : -3.000
+TNS   : -55.224
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'XRD'
+Slack : -3.000
+TNS   : -39.851
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'PWM_FAULT1'
+Slack : -3.000
+TNS   : -7.208
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'clk_15k'
+Slack : -1.000
+TNS   : -256.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'clkm'
+Slack : -1.000
+TNS   : -62.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'Watch_Dog:\WatchDog_Kick:Dsp_Kick_WD|Int_M'
+Slack : -1.000
+TNS   : -1.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width '\PLL_60M_120M:PLL_Generation|altpll_component|auto_generated|pll1|clk[1]'
+Slack : 8.103
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'clk'
+Slack : 16.106
+TNS   : 0.000
+
+------------------------------------------------------------

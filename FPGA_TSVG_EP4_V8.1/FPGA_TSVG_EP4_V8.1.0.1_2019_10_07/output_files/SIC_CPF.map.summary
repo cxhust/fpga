@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Mon Dec 14 17:19:36 2026
+Quartus II 64-Bit Version : 13.0.0 Build 156 04/24/2013 SJ Full Version
+Revision Name : SIC_CPF
+Top-level Entity Name : SIC_CPF
+Family : Cyclone IV E
+Total logic elements : 4,973
+    Total combinational functions : 2,930
+    Dedicated logic registers : 2,525
+Total registers : 2525
+Total pins : 139
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 1

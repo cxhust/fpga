@@ -1,0 +1,6 @@
+<?xml version="1.0" ?>
+<LOG_ROOT>
+	<PROJECT NAME="SIC_CPF">
+		<CBX_INST_ENTRY INSTANCE_NAME="|SIC_CPF|PLL30_150M:\PLL_60M_120M:PLL_Generation|altpll:altpll_component" CBX_FILE_NAME="PLL30_150M_altpll.v"/>
+	</PROJECT>
+</LOG_ROOT>

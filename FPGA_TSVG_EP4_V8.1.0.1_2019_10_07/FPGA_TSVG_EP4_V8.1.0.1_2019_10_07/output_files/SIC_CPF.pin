@@ -1,0 +1,327 @@
+ -- Copyright (C) 2023  Intel Corporation. All rights reserved.
+ -- Your use of Intel Corporation's design tools, logic functions 
+ -- and other software and tools, and any partner logic 
+ -- functions, and any output files from any of the foregoing 
+ -- (including device programming or simulation files), and any 
+ -- associated documentation or information are expressly subject 
+ -- to the terms and conditions of the Intel Program License 
+ -- Subscription Agreement, the Intel Quartus Prime License Agreement,
+ -- the Intel FPGA IP License Agreement, or other applicable license
+ -- agreement, including, without limitation, that your use is for
+ -- the sole purpose of programming logic devices manufactured by
+ -- Intel and sold by Intel or its authorized distributors.  Please
+ -- refer to the applicable agreement for further details, at
+ -- https://fpgasoftware.intel.com/eula.
+ -- 
+ -- This is a Quartus Prime output file. It is for reporting purposes only, and is
+ -- not intended for use as a Quartus Prime input file. This file cannot be used
+ -- to make Quartus Prime pin assignments - for instructions on how to make pin
+ -- assignments, please see Quartus Prime help.
+ ---------------------------------------------------------------------------------
+
+
+
+ ---------------------------------------------------------------------------------
+ -- NC            : No Connect. This pin has no internal connection to the device.
+ -- DNU           : Do Not Use. This pin MUST NOT be connected.
+ -- VCCINT        : Dedicated power pin, which MUST be connected to VCC  (1.2V).
+ -- VCCIO         : Dedicated power pin, which MUST be connected to VCC
+ --                 of its bank.
+ --                  Bank 1:       2.5V
+ --                  Bank 2:       2.5V
+ --                  Bank 3:       2.5V
+ --                  Bank 4:       2.5V
+ --                  Bank 5:       2.5V
+ --                  Bank 6:       2.5V
+ --                  Bank 7:       2.5V
+ --                  Bank 8:       2.5V
+ -- GND           : Dedicated ground pin. Dedicated GND pins MUST be connected to GND.
+ --                  It can also be used to report unused dedicated pins. The connection
+ --                  on the board for unused dedicated pins depends on whether this will
+ --                  be used in a future design. One example is device migration. When
+ --                  using device migration, refer to the device pin-tables. If it is a
+ --                  GND pin in the pin table or if it will not be used in a future design
+ --                  for another purpose the it MUST be connected to GND. If it is an unused
+ --                  dedicated pin, then it can be connected to a valid signal on the board
+ --                  (low, high, or toggling) if that signal is required for a different
+ --                  revision of the design.
+ -- GND+          : Unused input pin. It can also be used to report unused dual-purpose pins.
+ --                  This pin should be connected to GND. It may also be connected  to a
+ --                  valid signal  on the board  (low, high, or toggling)  if that signal
+ --                  is required for a different revision of the design.
+ -- GND*          : Unused  I/O  pin. Connect each pin marked GND* directly to GND
+ --                  or leave it unconnected.
+ -- RESERVED      : Unused I/O pin, which MUST be left unconnected.
+ -- RESERVED_INPUT    : Pin is tri-stated and should be connected to the board.
+ -- RESERVED_INPUT_WITH_WEAK_PULLUP    : Pin is tri-stated with internal weak pull-up resistor.
+ -- RESERVED_INPUT_WITH_BUS_HOLD       : Pin is tri-stated with bus-hold circuitry.
+ -- RESERVED_OUTPUT_DRIVEN_HIGH        : Pin is output driven high.
+ ---------------------------------------------------------------------------------
+
+
+
+ ---------------------------------------------------------------------------------
+ -- Pin directions (input, output or bidir) are based on device operating in user mode.
+ ---------------------------------------------------------------------------------
+
+Quartus Prime Version 22.1std.1 Build 917 02/14/2023 SC Lite Edition
+CHIP  "SIC_CPF"  ASSIGNED TO AN: EP4CE10F17I7
+
+Pin Name/Usage               : Location  : Dir.   : I/O Standard      : Voltage : I/O Bank  : User Assignment
+-------------------------------------------------------------------------------------------------------------
+VCCIO8                       : A1        : power  :                   : 2.5V    : 8         :                
+SW[6]                        : A2        : input  : 2.5 V             :         : 8         : Y              
+SW[5]                        : A3        : input  : 2.5 V             :         : 8         : Y              
+SW[3]                        : A4        : input  : 2.5 V             :         : 8         : Y              
+SW[1]                        : A5        : input  : 2.5 V             :         : 8         : Y              
+RELAYOUT[1]                  : A6        : output : 2.5 V             :         : 8         : Y              
+RELAYOUT[3]                  : A7        : output : 2.5 V             :         : 8         : Y              
+RELAYOUT[5]                  : A8        : output : 2.5 V             :         : 8         : Y              
+RELAYOUT[7]                  : A9        : output : 2.5 V             :         : 7         : Y              
+ADC_DA[5]                    : A10       : input  : 2.5 V             :         : 7         : Y              
+ADC_DA[7]                    : A11       : input  : 2.5 V             :         : 7         : Y              
+ADC_DA[11]                   : A12       : input  : 2.5 V             :         : 7         : Y              
+ADC_DA[14]                   : A13       : input  : 2.5 V             :         : 7         : Y              
+ADC_CS[1]                    : A14       : output : 2.5 V             :         : 7         : Y              
+DSP_PWM[8]                   : A15       : input  : 2.5 V             :         : 7         : Y              
+VCCIO7                       : A16       : power  :                   : 2.5V    : 7         :                
+LED[1]                       : B1        : output : 2.5 V             :         : 1         : Y              
+GND                          : B2        : gnd    :                   :         :           :                
+SW[4]                        : B3        : input  : 2.5 V             :         : 8         : Y              
+SW[2]                        : B4        : input  : 2.5 V             :         : 8         : Y              
+RELAYIN                      : B5        : input  : 2.5 V             :         : 8         : Y              
+RELAYOUT[2]                  : B6        : output : 2.5 V             :         : 8         : Y              
+RELAYOUT[4]                  : B7        : output : 2.5 V             :         : 8         : Y              
+RELAYOUT[6]                  : B8        : output : 2.5 V             :         : 8         : Y              
+ADC_DA[4]                    : B9        : input  : 2.5 V             :         : 7         : Y              
+ADC_DA[6]                    : B10       : input  : 2.5 V             :         : 7         : Y              
+ADC_DA[8]                    : B11       : input  : 2.5 V             :         : 7         : Y              
+ADC_DA[12]                   : B12       : input  : 2.5 V             :         : 7         : Y              
+ADC_DA[15]                   : B13       : input  : 2.5 V             :         : 7         : Y              
+DSP_PWM[7]                   : B14       : input  : 2.5 V             :         : 7         : Y              
+GND                          : B15       : gnd    :                   :         :           :                
+DSP_PWM[9]                   : B16       : input  : 2.5 V             :         : 6         : Y              
+~ALTERA_ASDO_DATA1~ / RESERVED_INPUT_WITH_WEAK_PULLUP : C1        : input  : 2.5 V             :         : 1         : N              
+LED[2]                       : C2        : output : 2.5 V             :         : 1         : Y              
+LED[3]                       : C3        : output : 2.5 V             :         : 8         : Y              
+VCCIO8                       : C4        : power  :                   : 2.5V    : 8         :                
+GND                          : C5        : gnd    :                   :         :           :                
+ADC_CS[0]                    : C6        : output : 2.5 V             :         : 8         : Y              
+VCCIO8                       : C7        : power  :                   : 2.5V    : 8         :                
+ADC_DA[1]                    : C8        : input  : 2.5 V             :         : 8         : Y              
+ADC_DA[3]                    : C9        : input  : 2.5 V             :         : 7         : Y              
+VCCIO7                       : C10       : power  :                   : 2.5V    : 7         :                
+ADC_DA[9]                    : C11       : input  : 2.5 V             :         : 7         : Y              
+GND                          : C12       : gnd    :                   :         :           :                
+VCCIO7                       : C13       : power  :                   : 2.5V    : 7         :                
+DSP_PWM[12]                  : C14       : input  : 2.5 V             :         : 7         : Y              
+DSP_PWM[10]                  : C15       : input  : 2.5 V             :         : 6         : Y              
+DSP_PWM[11]                  : C16       : input  : 2.5 V             :         : 6         : Y              
+PWM_FAULT1                   : D1        : input  : 2.5 V             :         : 1         : Y              
+~ALTERA_FLASH_nCE_nCSO~ / RESERVED_INPUT_WITH_WEAK_PULLUP : D2        : input  : 2.5 V             :         : 1         : N              
+LED[4]                       : D3        : output : 2.5 V             :         : 8         : Y              
+ADC_CONVST                   : D4        : output : 2.5 V             :         : 1         : Y              
+ADC_RESET                    : D5        : output : 2.5 V             :         : 8         : Y              
+ADC_RD                       : D6        : output : 2.5 V             :         : 8         : Y              
+GND                          : D7        : gnd    :                   :         :           :                
+ADC_DA[0]                    : D8        : input  : 2.5 V             :         : 8         : Y              
+ADC_DA[2]                    : D9        : input  : 2.5 V             :         : 7         : Y              
+GND                          : D10       : gnd    :                   :         :           :                
+ADC_DA[10]                   : D11       : input  : 2.5 V             :         : 7         : Y              
+ADC_DA[13]                   : D12       : input  : 2.5 V             :         : 7         : Y              
+VCCD_PLL2                    : D13       : power  :                   : 1.2V    :           :                
+TRIP5                        : D14       : input  : 2.5 V             :         : 7         : Y              
+TRIP4                        : D15       : input  : 2.5 V             :         : 6         : Y              
+TRIP6                        : D16       : output : 2.5 V             :         : 6         : Y              
+clk                          : E1        : input  : 2.5 V             :         : 1         : Y              
+GND                          : E2        : gnd    :                   :         :           :                
+VCCIO1                       : E3        : power  :                   : 2.5V    : 1         :                
+GND                          : E4        : gnd    :                   :         :           :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : E5        :        :                   :         : 1         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : E6        :        :                   :         : 8         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : E7        :        :                   :         : 8         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : E8        :        :                   :         : 8         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : E9        :        :                   :         : 7         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : E10       :        :                   :         : 7         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : E11       :        :                   :         : 7         :                
+GNDA2                        : E12       : gnd    :                   :         :           :                
+GND                          : E13       : gnd    :                   :         :           :                
+VCCIO6                       : E14       : power  :                   : 2.5V    : 6         :                
+CAP4                         : E15       : input  : 2.5 V             :         : 6         : Y              
+CAP5                         : E16       : input  : 2.5 V             :         : 6         : Y              
+FPGA_PWM[2]                  : F1        : output : 2.5 V             :         : 1         : Y              
+FPGA_PWM[1]                  : F2        : output : 2.5 V             :         : 1         : Y              
+PWM_RESET                    : F3        : output : 2.5 V             :         : 1         : Y              
+nSTATUS                      : F4        :        :                   :         : 1         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : F5        :        :                   :         : 1         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : F6        :        :                   :         : 8         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : F7        :        :                   :         : 8         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : F8        :        :                   :         : 8         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : F9        :        :                   :         : 7         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : F10       :        :                   :         : 7         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : F11       :        :                   :         : 7         :                
+VCCA2                        : F12       : power  :                   : 2.5V    :           :                
+CAP6                         : F13       : input  : 2.5 V             :         : 6         : Y              
+DSP_PWM[1]                   : F14       : input  : 2.5 V             :         : 6         : Y              
+DSP_PWM[2]                   : F15       : input  : 2.5 V             :         : 6         : Y              
+DSP_PWM[3]                   : F16       : input  : 2.5 V             :         : 6         : Y              
+FPGA_PWM[4]                  : G1        : output : 2.5 V             :         : 1         : Y              
+FPGA_PWM[3]                  : G2        : output : 2.5 V             :         : 1         : Y              
+VCCIO1                       : G3        : power  :                   : 2.5V    : 1         :                
+GND                          : G4        : gnd    :                   :         :           :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : G5        :        :                   :         : 1         :                
+VCCINT                       : G6        : power  :                   : 1.2V    :           :                
+VCCINT                       : G7        : power  :                   : 1.2V    :           :                
+VCCINT                       : G8        : power  :                   : 1.2V    :           :                
+VCCINT                       : G9        : power  :                   : 1.2V    :           :                
+VCCINT                       : G10       : power  :                   : 1.2V    :           :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : G11       :        :                   :         : 6         :                
+MSEL2                        : G12       :        :                   :         : 6         :                
+GND                          : G13       : gnd    :                   :         :           :                
+VCCIO6                       : G14       : power  :                   : 2.5V    : 6         :                
+DSP_PWM[4]                   : G15       : input  : 2.5 V             :         : 6         : Y              
+DSP_PWM[5]                   : G16       : input  : 2.5 V             :         : 6         : Y              
+~ALTERA_DCLK~                : H1        : output : 2.5 V             :         : 1         : N              
+~ALTERA_DATA0~ / RESERVED_INPUT_WITH_WEAK_PULLUP : H2        : input  : 2.5 V             :         : 1         : N              
+TCK                          : H3        : input  :                   :         : 1         :                
+TDI                          : H4        : input  :                   :         : 1         :                
+nCONFIG                      : H5        :        :                   :         : 1         :                
+VCCINT                       : H6        : power  :                   : 1.2V    :           :                
+GND                          : H7        : gnd    :                   :         :           :                
+GND                          : H8        : gnd    :                   :         :           :                
+GND                          : H9        : gnd    :                   :         :           :                
+GND                          : H10       : gnd    :                   :         :           :                
+VCCINT                       : H11       : power  :                   : 1.2V    :           :                
+MSEL1                        : H12       :        :                   :         : 6         :                
+MSEL0                        : H13       :        :                   :         : 6         :                
+CONF_DONE                    : H14       :        :                   :         : 6         :                
+GND                          : H15       : gnd    :                   :         :           :                
+GND                          : H16       : gnd    :                   :         :           :                
+FPGA_PWM[5]                  : J1        : output : 2.5 V             :         : 2         : Y              
+FPGA_PWM[6]                  : J2        : output : 2.5 V             :         : 2         : Y              
+nCE                          : J3        :        :                   :         : 1         :                
+TDO                          : J4        : output :                   :         : 1         :                
+TMS                          : J5        : input  :                   :         : 1         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : J6        :        :                   :         : 2         :                
+GND                          : J7        : gnd    :                   :         :           :                
+GND                          : J8        : gnd    :                   :         :           :                
+GND                          : J9        : gnd    :                   :         :           :                
+GND                          : J10       : gnd    :                   :         :           :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : J11       :        :                   :         : 5         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : J12       :        :                   :         : 5         :                
+TRIP1                        : J13       : input  : 2.5 V             :         : 5         : Y              
+TRIP2                        : J14       : input  : 2.5 V             :         : 5         : Y              
+PDPINTA                      : J15       : output : 2.5 V             :         : 5         : Y              
+DSP_PWM[6]                   : J16       : input  : 2.5 V             :         : 5         : Y              
+FPGA_PWM[7]                  : K1        : output : 2.5 V             :         : 2         : Y              
+FPGA_PWM[8]                  : K2        : output : 2.5 V             :         : 2         : Y              
+VCCIO2                       : K3        : power  :                   : 2.5V    : 2         :                
+GND                          : K4        : gnd    :                   :         :           :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : K5        :        :                   :         : 2         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : K6        :        :                   :         : 2         :                
+VCCINT                       : K7        : power  :                   : 1.2V    :           :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : K8        :        :                   :         : 3         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : K9        :        :                   :         : 4         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : K10       :        :                   :         : 4         :                
+XA[0]                        : K11       : input  : 2.5 V             :         : 5         : Y              
+XA[1]                        : K12       : input  : 2.5 V             :         : 5         : Y              
+GND                          : K13       : gnd    :                   :         :           :                
+VCCIO5                       : K14       : power  :                   : 2.5V    : 5         :                
+TRIP3                        : K15       : input  : 2.5 V             :         : 5         : Y              
+CAP1                         : K16       : input  : 2.5 V             :         : 5         : Y              
+FPGA_PWM[9]                  : L1        : output : 2.5 V             :         : 2         : Y              
+FPGA_PWM[10]                 : L2        : output : 2.5 V             :         : 2         : Y              
+FPGA_PWM[11]                 : L3        : output : 2.5 V             :         : 2         : Y              
+RESERVED_INPUT_WITH_WEAK_PULLUP : L4        :        :                   :         : 2         :                
+VCCA1                        : L5        : power  :                   : 2.5V    :           :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : L6        :        :                   :         : 2         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : L7        :        :                   :         : 3         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : L8        :        :                   :         : 3         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : L9        :        :                   :         : 4         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : L10       :        :                   :         : 4         :                
+XA[4]                        : L11       : input  : 2.5 V             :         : 4         : Y              
+XA[6]                        : L12       : input  : 2.5 V             :         : 5         : Y              
+RESERVED_INPUT_WITH_WEAK_PULLUP : L13       :        :                   :         : 5         :                
+XA[2]                        : L14       : input  : 2.5 V             :         : 5         : Y              
+CAP2                         : L15       : input  : 2.5 V             :         : 5         : Y              
+CAP3                         : L16       : input  : 2.5 V             :         : 5         : Y              
+GND+                         : M1        :        :                   :         : 2         :                
+GND+                         : M2        :        :                   :         : 2         :                
+VCCIO2                       : M3        : power  :                   : 2.5V    : 2         :                
+GND                          : M4        : gnd    :                   :         :           :                
+GNDA1                        : M5        : gnd    :                   :         :           :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : M6        :        :                   :         : 3         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : M7        :        :                   :         : 3         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : M8        :        :                   :         : 3         :                
+RESERVED_INPUT_WITH_WEAK_PULLUP : M9        :        :                   :         : 4         :                
+XDB[13]                      : M10       : bidir  : 2.5 V             :         : 4         : Y              
+XA[7]                        : M11       : input  : 2.5 V             :         : 4         : Y              
+XA[11]                       : M12       : input  : 2.5 V             :         : 5         : Y              
+GND                          : M13       : gnd    :                   :         :           :                
+VCCIO5                       : M14       : power  :                   : 2.5V    : 5         :                
+XA[5]                        : M15       : input  : 2.5 V             :         : 5         : Y              
+XA[3]                        : M16       : input  : 2.5 V             :         : 5         : Y              
+FPGA_PWM[12]                 : N1        : output : 2.5 V             :         : 2         : Y              
+FPGA_TSC[1]                  : N2        : output : 2.5 V             :         : 2         : Y              
+FPGA_TSC[2]                  : N3        : output : 2.5 V             :         : 3         : Y              
+VCCD_PLL1                    : N4        : power  :                   : 1.2V    :           :                
+FPGA_TSC[11]                 : N5        : output : 2.5 V             :         : 3         : Y              
+FPGA_TSC[13]                 : N6        : output : 2.5 V             :         : 3         : Y              
+GND                          : N7        : gnd    :                   :         :           :                
+S[6]                         : N8        : input  : 2.5 V             :         : 3         : Y              
+S[1]                         : N9        : input  : 2.5 V             :         : 4         : Y              
+GND                          : N10       : gnd    :                   :         :           :                
+XDB[9]                       : N11       : bidir  : 2.5 V             :         : 4         : Y              
+XDB[6]                       : N12       : bidir  : 2.5 V             :         : 4         : Y              
+XDB[3]                       : N13       : bidir  : 2.5 V             :         : 5         : Y              
+XA[13]                       : N14       : input  : 2.5 V             :         : 5         : Y              
+XA[9]                        : N15       : input  : 2.5 V             :         : 5         : Y              
+XA[8]                        : N16       : input  : 2.5 V             :         : 5         : Y              
+FPGA_TSC[3]                  : P1        : output : 2.5 V             :         : 2         : Y              
+FPGA_TSC[5]                  : P2        : output : 2.5 V             :         : 2         : Y              
+FPGA_TSC[4]                  : P3        : output : 2.5 V             :         : 3         : Y              
+VCCIO3                       : P4        : power  :                   : 2.5V    : 3         :                
+GND                          : P5        : gnd    :                   :         :           :                
+FPGA_TSC[16]                 : P6        : output : 2.5 V             :         : 3         : Y              
+VCCIO3                       : P7        : power  :                   : 2.5V    : 3         :                
+S[4]                         : P8        : input  : 2.5 V             :         : 3         : Y              
+XWE                          : P9        : input  : 2.5 V             :         : 4         : Y              
+VCCIO4                       : P10       : power  :                   : 2.5V    : 4         :                
+XDB[10]                      : P11       : bidir  : 2.5 V             :         : 4         : Y              
+GND                          : P12       : gnd    :                   :         :           :                
+VCCIO4                       : P13       : power  :                   : 2.5V    : 4         :                
+XA[14]                       : P14       : input  : 2.5 V             :         : 4         : Y              
+XA[12]                       : P15       : input  : 2.5 V             :         : 5         : Y              
+XA[10]                       : P16       : input  : 2.5 V             :         : 5         : Y              
+FPGA_TSC[6]                  : R1        : output : 2.5 V             :         : 2         : Y              
+GND                          : R2        : gnd    :                   :         :           :                
+FPGA_TSC[9]                  : R3        : output : 2.5 V             :         : 3         : Y              
+FPGA_TSC[12]                 : R4        : output : 2.5 V             :         : 3         : Y              
+FPGA_TSC[15]                 : R5        : output : 2.5 V             :         : 3         : Y              
+FPGA_TSC[18]                 : R6        : output : 2.5 V             :         : 3         : Y              
+S[3]                         : R7        : input  : 2.5 V             :         : 3         : Y              
+XINT1                        : R8        : output : 2.5 V             :         : 3         : Y              
+XZ0CS                        : R9        : input  : 2.5 V             :         : 4         : Y              
+XDB[14]                      : R10       : bidir  : 2.5 V             :         : 4         : Y              
+XDB[11]                      : R11       : bidir  : 2.5 V             :         : 4         : Y              
+XDB[7]                       : R12       : bidir  : 2.5 V             :         : 4         : Y              
+XDB[4]                       : R13       : bidir  : 2.5 V             :         : 4         : Y              
+XDB[1]                       : R14       : bidir  : 2.5 V             :         : 4         : Y              
+GND                          : R15       : gnd    :                   :         :           :                
+XA[15]                       : R16       : input  : 2.5 V             :         : 5         : Y              
+VCCIO3                       : T1        : power  :                   : 2.5V    : 3         :                
+FPGA_TSC[7]                  : T2        : output : 2.5 V             :         : 3         : Y              
+FPGA_TSC[8]                  : T3        : output : 2.5 V             :         : 3         : Y              
+FPGA_TSC[10]                 : T4        : output : 2.5 V             :         : 3         : Y              
+FPGA_TSC[14]                 : T5        : output : 2.5 V             :         : 3         : Y              
+FPGA_TSC[17]                 : T6        : output : 2.5 V             :         : 3         : Y              
+S[5]                         : T7        : input  : 2.5 V             :         : 3         : Y              
+S[2]                         : T8        : input  : 2.5 V             :         : 3         : Y              
+XRD                          : T9        : input  : 2.5 V             :         : 4         : Y              
+XDB[15]                      : T10       : bidir  : 2.5 V             :         : 4         : Y              
+XDB[12]                      : T11       : bidir  : 2.5 V             :         : 4         : Y              
+XDB[8]                       : T12       : bidir  : 2.5 V             :         : 4         : Y              
+XDB[5]                       : T13       : bidir  : 2.5 V             :         : 4         : Y              
+XDB[2]                       : T14       : bidir  : 2.5 V             :         : 4         : Y              
+XDB[0]                       : T15       : bidir  : 2.5 V             :         : 4         : Y              
+VCCIO4                       : T16       : power  :                   : 2.5V    : 4         :                
